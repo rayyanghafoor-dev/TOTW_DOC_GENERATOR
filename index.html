@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Generator - Invoice & Payslip</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="app-header">
+        <h1>PDF Generator</h1>
+        <p>Create Invoice & Payslip Documents</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="invoice">
+          Invoice Generator
+        </button>
+        <button class="tab-btn" data-tab="payslip">Payslip Generator</button>
+      </div>
+
+      <div class="content-wrapper">
+        <div class="tab-content active" id="invoice">
+          <div class="form-section">
+            <h2>Generate Student Invoice</h2>
+            <form id="invoiceForm">
+              <div class="form-group">
+                <label>Parent Name *</label>
+                <input
+                  type="text"
+                  id="parentName"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Parent Phone *</label>
+                <input
+                  type="tel"
+                  id="parentPhone"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Invoice Date *</label>
+                <input type="date" lang="en-US" id="invoiceDate" required />
+              </div>
+
+              <div class="form-group">
+                <label>Due Date *</label>
+                <input type="date" lang="en-US" id="dueDate" required />
+              </div>
+
+              <hr class="form-divider" />
+
+              <h3>Students</h3>
+
+              <div id="studentsContainer" class="students-container">
+                <div class="student-row" data-student-row>
+                  <div class="form-group">
+                    <label>Student Name *</label>
+                    <input type="text" class="studentName" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Class</label>
+                    <input type="text" class="studentClass" />
+                  </div>
+                  <div class="form-group">
+                    <label>Fee Description *</label>
+                    <input type="text" class="feeDescription" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Fee Amount (PKR) *</label>
+                    <input
+                      type="number"
+                      class="feeAmount"
+                      min="0"
+                      step="0.01"
+                      required
+                    />
+                  </div>
+
+                  <button type="button" class="btn-remove-student" data-remove-student style="display:none">
+                    Remove student
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="btn-add-student" id="addStudentBtn">
+                + Add another student
+              </button>
+
+              <div class="form-group">
+                <label>Discount (PKR)</label>
+                <input
+                  type="number"
+                  id="discount"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                />
+              </div>
+
+              <button type="submit" class="btn-generate">
+                Generate PDF Preview
+              </button>
+            </form>
+          </div>
+
+          <div class="preview-section">
+            <div id="invoicePreview" class="preview-document">
+            </div>
+            <button
+              id="downloadInvoice"
+              class="btn-download"
+              style="display: none"
+            >
+              ⬇️ Download Invoice PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-content" id="payslip">
+          <div class="form-section">
+            <h2>Generate Salary Slip</h2>
+            <form id="payslipForm">
+              <h3>Employee Information</h3>
+
+              <div class="form-group">
+                <label>Employee Name *</label>
+                <input
+                  type="text"
+                  id="empName"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Account Title *</label>
+                <input
+                  type="text"
+                  id="accountTitle"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Bank Account Number *</label>
+                <input
+                  type="text"
+                  id="bankAccount"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Department *</label>
+                <input
+                  type="text"
+                  id="department"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Employee Type *</label>
+                <input
+                  type="text"
+                  id="empType"
+                  required
+                />
+              </div>
+
+              <hr class="form-divider" />
+
+              <h3>Pay Period Details</h3>
+
+              <div class="form-group">
+                <label>Pay Period Start *</label>
+                <input type="date" lang="en-US" id="payStart" required />
+              </div>
+
+              <div class="form-group">
+                <label>Pay Period End *</label>
+                <input type="date" lang="en-US" id="payEnd" required />
+              </div>
+
+              <div class="form-group">
+                <label>Pay Date *</label>
+                <input type="date" lang="en-US" id="payDate" required />
+              </div>
+
+              <hr class="form-divider" />
+
+              <h3>Tuition earnings (by student)</h3>
+
+              <div id="payslipTuitionContainer" class="students-container">
+                <div class="student-row" data-payslip-tuition-row>
+                  <div class="form-group">
+                    <label>Student name *</label>
+                    <input type="text" class="payslipTuitionName" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Subjects *</label>
+                    <input
+                      type="text"
+                      class="payslipTuitionSubjects"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>Charge (PKR) *</label>
+                    <input
+                      type="number"
+                      class="payslipTuitionAmount"
+                      min="0"
+                      step="0.01"
+                      required
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-remove-student"
+                    data-remove-payslip-tuition
+                    style="display: none"
+                  >
+                    Remove student
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="btn-add-student" id="addPayslipTuitionBtn">
+                + Add another student
+              </button>
+
+              <div class="form-group">
+                <label>Overtime (PKR)</label>
+                <input
+                  type="number"
+                  id="overtimeAmount"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Overtime description</label>
+                <textarea
+                  id="overtimeDescription"
+                  rows="3"
+                  spellcheck="true"
+                ></textarea>
+              </div>
+
+              <hr class="form-divider" />
+
+              <h3>Payment information</h3>
+
+              <div class="form-group">
+                <label>Payment type</label>
+                <input
+                  type="text"
+                  id="paymentType"
+                  value="Full Salary Payment"
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Description</label>
+                <input
+                  type="text"
+                  id="paymentDescription"
+                  value="Monthly Salaries"
+                />
+              </div>
+
+              <button type="submit" class="btn-generate">
+                Generate PDF Preview
+              </button>
+            </form>
+          </div>
+
+          <div class="preview-section">
+            <div id="payslipPreview" class="preview-document">
+            </div>
+            <button
+              id="downloadPayslip"
+              class="btn-download"
+              style="display: none"
+            >
+              ⬇️ Download Payslip PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
